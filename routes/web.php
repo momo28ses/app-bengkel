@@ -7,7 +7,7 @@ use App\Http\Controllers\SparepartController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect()->route('categories.index');
 });
 
 Route::resource('categories', CategoryController::class)->except(['show']);

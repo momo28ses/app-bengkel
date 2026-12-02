@@ -1,5 +1,8 @@
 <nav>
-    <div class="brand">🔧 Bengkel Motor Maju Jaya</div>
+    <div class="brand">
+        <span class="brand-badge">⚙️ MC</span>
+        <span>MotoCare Pro</span>
+    </div>
     <ul>
         <li><a href="{{ route('spareparts.index') }}" class="{{ request()->routeIs('spareparts.*') ? 'active' : '' }}">Suku Cadang</a></li>
         <li><a href="{{ route('categories.index') }}" class="{{ request()->routeIs('categories.*') ? 'active' : '' }}">Kategori</a></li>
