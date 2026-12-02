@@ -5,6 +5,9 @@
 @section('content')
     <h1>Buat Transaksi Servis Baru</h1>
     <p><a href="{{ route('service-orders.index') }}">&larr; Kembali ke daftar transaksi</a></p>
+    <p style="color: #475569; font-size: 14px;">
+        Kasir bertugas: <strong>{{ auth()->user()->name }}</strong> ({{ ucfirst(auth()->user()->role) }})
+    </p>
 
     <form action="{{ route('service-orders.store') }}" method="POST">
         @csrf

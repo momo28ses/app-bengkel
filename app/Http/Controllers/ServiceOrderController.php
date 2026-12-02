@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\Customer;
 use App\Models\ServiceOrder;
 use App\Models\Sparepart;
-use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -70,11 +69,7 @@ class ServiceOrderController extends Controller
                 ];
             }
 
-            // Menggunakan user yang sedang login, atau membuat akun kasir default sementara sebelum [P-8]
-            $kasirId = auth()->id() ?? User::firstOrCreate(
-                ['email' => 'kasir1@bengkel.id'],
-                ['name' => 'Kasir 1', 'password' => bcrypt('password'), 'role' => 'kasir']
-            )->id;
+            $kasirId = auth()->id();
 
             $order = ServiceOrder::create([
                 'no_invoice' => 'INV-'.now()->format('Ymd').'-'.rand(100, 999),
